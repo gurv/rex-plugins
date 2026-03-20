@@ -1,0 +1,17 @@
+[package]
+name = "rex_action_common"
+version = "0.1.0"
+publish = false
+
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+common = { path = "../common" }
+
+# ?
+serde = { workspace = true }
+rex_pdk = { workspace = true }
+extism-pdk = { workspace = true }

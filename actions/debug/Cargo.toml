@@ -1,0 +1,27 @@
+[package]
+name = "debug"
+version = "0.1.0"
+publish = false
+
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+extism-pdk = { workspace = true }
+rex_action_common = { path = "../../crates/action-common" }
+rex_pdk = { workspace = true }
+rex_pdk_api = { workspace = true }
+
+[dev-dependencies]
+rex_pdk_test_utils = { workspace = true }
+starbase_sandbox = { workspace = true }
+tokio = { workspace = true }
+
+[features]
+default = ["wasm"]
+wasm = []

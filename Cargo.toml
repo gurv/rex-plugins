@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = ["actions/*", "crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/gurv/rex-plugins"
+rust-version = "1.94.0"
+
+[workspace.dependencies]
+extism-pdk = { version = "1.4.1" }
+# rex_pdk = { version = "0.1.0" }
+# rex_pdk_api = { version = "0.1.0" }
+# rex_pdk_test_utils = { version = "0.1.0" }
+rex_pdk = { path = "../rex/crates/pdk" }
+rex_pdk_api = { path = "../rex/crates/pdk-api" }
+rex_pdk_test_utils = { path = "../rex/crates/pdk-test-utils" }
+serde = { version = "1.0.228", features = ["derive"] }
+starbase_sandbox = "0.10.5"
+starbase_utils = { version = "0.12.6", default-features = false, features = [
+    "editor-config",
+] }
+tokio = { version = "1.50.0", features = ["full"] }
+
+# ?
+serde_json = { version = "1.0.146", features = ["preserve_order"] }
+schematic = { version = "0.19.4", default-features = false, features = [
+    "schema",
+] }
+
+[profile.release]
+codegen-units = 1
+debug = false
+lto = true
+opt-level = 2
+panic = "abort"
